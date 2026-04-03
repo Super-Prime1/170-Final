@@ -1,0 +1,96 @@
+/* global */
+*{font-family: Arial, Helvetica, sans-serif;}
+
+/* Normal */
+html{margin: 0px; scrollbar-width: none;}
+
+body{margin: 0px; background-color: rgb(250, 250, 210);}
+
+header{z-index: 10; width: calc(100% + 4px); height: 122px; background-color: rgb(144, 238, 144); position: fixed; margin: 0; border-radius: 0px 0px 20px 20px; border: 1px solid rgb(104, 198, 104); box-shadow: 0px 10px 25px -24px; margin: -2px -2px 0px -2px; padding: 2px 2px 0px 2px}
+header #HeadImg{background-color: rgb(124, 218, 124); width: 148px; float: left; height: calc(100% - 5px); margin: 0; border-radius: 0px 0px 20px 20px; border: 1px rgb(84, 178, 84) solid; border-top: none;}
+header #HeadImg img{aspect-ratio: 1; height: 90%; margin: 2.5%; position: relative; left: 50%; transform: translate(-50%);}
+header #HeadText{width: calc(20% + 150px); float: left; height: 100%; margin: 0;}
+header #HeadText h1{user-select: none; height: 100%; margin: 0; width: 100%; display: flex; align-items: center; justify-content: center; font-size: 40px; font-family: 'Times New Roman', Times, serif;}
+header #HeadText h1 a{font-size: 75px; color: green; position: relative; bottom: 5px; font-family: 'Times New Roman', Times, serif;}
+header #HeadLinks{border: rgb(124, 218, 124) 1px solid; border-top: none;  border-radius: 0px 0px 20px 20px; width: calc(80% - 304px); float: left; height: calc(100% - 5px); margin: 0; background-color: rgb(164, 255, 164);}
+header #HeadLinks ul{margin: 0; padding: 0; list-style: none; display: flex; justify-content: space-evenly; flex-wrap: wrap; height: 100%; overflow-y: scroll; scrollbar-width: none;}
+header #HeadLinks li{display: flex; align-items: center; justify-content: center; margin: 5px 10px 5px 10px;}
+header #HeadLinks li a{display: flex; justify-content: center; align-items: center; max-width: 130px; min-width: 80px; height: 15px;transition: 0.5s; font-size: 20px; text-decoration: none; color: rgb(4, 98, 04); background-color: rgb(144, 238, 144); border: rgb(154, 248, 154) 5px solid; border-radius: 20px; padding: 10px;}
+
+footer{ margin: 0; height: 100px; background-color: rgb(144, 238, 144); border-radius: 20px 20px 0px 0px;  border: 1px solid rgb(104, 198, 104);}
+footer #FootLinks{border: rgb(124, 218, 124) 1px solid; border-top: none;  border-radius: 20px 20px 0px 0px; width: 150px; float: left; height: calc(100% - 5px); margin: 0; background-color: rgb(164, 255, 164); position: relative; bottom: calc(0% - 5px);}
+footer #FootLinks ul{margin: 0; padding: 0; list-style: none; display: flex; justify-content: left; flex-wrap: nowrap; flex-direction: column;  height: 100%; overflow-y: scroll; scrollbar-width: none;}
+footer #FootText{width: calc(100% - 304px); float: left; height: 100%; margin: 0;}
+footer #FootText{text-align: center;}
+footer #FootLinks li{display: flex; align-items: center; justify-content: center; margin: 5px 10px 5px 10px;}
+footer #FootLinks li a{color: black; text-decoration: underline; font-weight: 900; font-size: 12px; font-family: 'Times New Roman', Times, serif;}
+footer #FootImg{background-color: rgb(124, 218, 124); width: 150px; float: left; height: calc(100% - 5px); margin: 0; border-radius: 20px 20px 0px 0px; border: 1px rgb(84, 178, 84) solid; border-top: none; position: relative; bottom: calc(0% - 5px);}
+footer #FootImg img{aspect-ratio: 1; height: 90%; margin: 2.5%; position: relative; left: 50%; transform: translate(-50%);}
+
+article{ padding-bottom: 50px; min-height: calc(100dvh - 270px); padding-top: 150px; border-left: 5px double rgb(104, 198, 104); border-right: 5px double rgb(104, 198, 104); margin: 0px 4px -30px 2px;}
+
+
+/* Elements */
+hr{border: 3px solid rgb(240, 240, 200); border-radius: 20px;}
+h2{text-align: center; font-size: 32px; margin: 0; font-family: 'Times New Roman', Times, serif;}
+
+/* Home */
+
+/* My Account */
+.Money{color: green;}
+.FlexCon1{padding: 15px; width: calc(25% + 200px); border: rgb(240, 240, 200) 5px solid; border-radius: 20px; margin: 10px;}
+.FlexCon1 p {display: inline;}
+.FlexCon1 p a, .BallanceCon p a, .BasicCon5 p a{text-decoration: underline; font-weight: 900; font-size: 20px; font-family: 'Times New Roman', Times, serif;}
+.BallanceCon{padding: 15px; width: calc(25% + 200px); border: rgb(240, 240, 200) 5px solid; border-radius: 20px; margin: 10px; position: relative; transform: translate(-50%); left: 50%;}
+.withdraw, .debit{background-color: lightcoral;}
+.transfer{background-color: lightgray;}
+.credit, .deposit{background-color: lightgreen;}
+
+/* Money Mover */
+.BasicCon{padding: 15px; width: calc(25% + 200px); border: rgb(240, 240, 200) 5px solid; border-radius: 20px; margin: 10px; position: relative; transform: translate(-50%); left: 50%;}
+.BasicCon button{transition: 0.5s; color: #222; background-color: rgb(230, 230, 190); border-radius: 20px; border: 5px solid rgb(240, 240, 200); padding: 5px 10px; font-weight: 900; display: block; position: relative; left: 50%; transform: translate(-50%);}
+.BasicCon form label{text-decoration: underline; font-weight: 900; font-size: 20px; font-family: 'Times New Roman', Times, serif;}
+.BasicCon form input{outline: none; border: none; background-color: transparent; border-bottom: 1px solid rgb(200, 200, 160); margin-top: 10px;}
+.FormMiddle{text-align: center;}
+
+/* Admin */
+.BasicCon5{width: 100%;}
+.ApproveButton{transition: 0.5s; color: #222; background-color: rgb(230, 230, 190); border-radius: 20px; border: 5px solid rgb(240, 240, 200); padding: 5px 10px; font-weight: 900; display: block; position: relative; left: 50%; transform: translate(-50%); width: 75px;}
+.DenyButton{transition:0.5s;color:#222;background-color:rgb(230,230,190);border-radius:20px;border:5px solid rgb(240,240,200);padding:5px 10px;font-weight:900;display:block;position:relative;left:50%;transform:translate(-50%);width:75px;}
+
+/* Classes */
+.BodyDiv{border-radius: 20px; border: rgb(240, 240, 200) 5px solid; padding: 10px; margin-top: 25px; transform: translate(-50%); position: relative; left: 50%; width: 75%;}
+.BodyDiv h3{font-size: 24px; text-align: center; font-weight: 900; font-family: 'Times New Roman', Times, serif;}
+.atable{position: relative; left: 50%; transform: translate(-50%); margin-bottom: 25px;}
+.atable{background-color: rgb(230, 230, 190); padding: 0px; border: 5px solid rgb(220, 220, 180); border-radius: 2px;}
+.atable{background-color: rgb(240, 240, 200); padding: 0px; font-size: 12px; border: 5px solid rgb(230, 230, 190); border-radius: 2px; text-align: center;}
+.FlexBox{display: flex; width: 100%;}
+.Flex2{width: 50%;}
+.FlexRight{justify-items: right;}
+.FlexLeft{justify-items: left;}
+
+/* Psudo Specific */
+header #HeadLinks li a:hover{color: rgb(44, 138, 44); transition: 0.1s; background-color: rgb(174, 255, 174); border-color: rgb(184, 255, 184);}
+header #HeadLinks li a:active{color: rgb(0, 78, 0); transition: 0s; background-color: rgb(134, 228, 134); border-color: rgb(144, 238, 144);}
+.BasicCon button:hover{color: #444; transition: 0.1s; background-color: rgb(255, 255, 240); border-color: rgb(255, 255, 230);}
+.BasicCon button:active{color: #000; transition: 0s; background-color: rgb(200, 200, 160); border-color: rgb(220, 220, 180);}
+.BasicCon form input:hover{background-color: rgb(255, 255, 240);}
+.BasicCon form input:focus{outline: 3px solid rgb(144, 238, 144);}
+.ApproveButton:hover{color: rgb(44, 138, 44); transition: 0.1s; background-color: rgb(174, 255, 174); border-color: rgb(184, 255, 184);}
+.ApproveButton:active{color: rgb(0, 78, 0); transition: 0s; background-color: rgb(134, 228, 134); border-color: rgb(144, 238, 144);}
+
+/* Querys */
+@media screen and (max-width: 900px)
+{
+    header #HeadText{width: calc(10% + 100px);}
+    header #HeadText h1{font-size: 0;}
+    header #HeadText h1 a{font-size: 90px;}
+    header #HeadLinks{width: calc(90% - 254px);}
+
+    .BodyDiv{padding: 0;}
+    .FlexCon1{border: none; width: 100%; padding: 0; margin: 0;}
+    .BallanceCon{width: 75%;}
+    .BasicCon{width: 75%;}
+    .BasicCon5{width: 100%;}
+    .FlexBox{padding: 10px; border: 5px solid rgb(240, 240, 200); border-radius: 20px; display: block; width: calc(75%); position: relative; left: 50%; transform: translate(-50%);}
+}

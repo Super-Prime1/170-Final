@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>UntitledBank</title>
+        <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/126/126290.png">
+        <link rel="stylesheet" type="text/css" href="../static/style/style.css">
+    </head>
+    <body>
+        <header>
+            <div id="HeadImg">
+                <img src="https://cdn-icons-png.flaticon.com/512/126/126290.png">
+            </div>
+            <div id="HeadText">
+                <h1><a style="right: -5px;">U</a>ntitled<a>B</a>ank</h1>
+            </div>
+            <div id="HeadLinks">
+                <ul>
+
+                    <!-- Always visible -->
+                    <li><a href="/">Home</a></li>
+
+                    <!-- Admin only -->
+                    {% if session.get('role') == 'admin' %}
+                        <li><a href="/admin">Admin</a></li>
+                    {% endif %}
+
+                    <!-- Logged-in users -->
+                    {% if session.get('user_id') %}
+                        <li><a href="/myaccount">My Account</a></li>
+                        <li><a href="/moneymover">Money Mover</a></li>
+                        <li><a href="/SignOut" id="SignOut">Signout</a></li>
+                    {% else %}
+                        <!-- Logged-out users -->
+                        <li><a href="/login">login</a></li>
+                        <li><a href="/signup">signup</a></li>
+                    {% endif %}
+
+                </ul>
+            </div>
+        </header>
+
+        <article>
+            {% block body %}
+            {% endblock %}
+        </article>
+
+        <footer>
+            <div id="FootLinks">
+                <ul>
+                    <!-- Always visible -->
+                    <li><a href="/">Home</a></li>
+
+                    <!-- Admin only -->
+                    {% if session.get('role') == 'admin' %}
+                        <li><a class="Special" href="/admin">Admin</a></li>
+                    {% endif %}
+
+                    <!-- Logged-in users -->
+                    {% if session.get('user_id') %}
+                        <li><a href="/myaccount">My Account</a></li>
+                        <li><a href="/moneymover">Money Mover</a></li>
+                        <li><a href="/SignOut" id="SignOut">Signout</a></li>
+                    {% else %}
+                        <!-- Logged-out users -->
+                        <li><a href="/login">login</a></li>
+                        <li><a href="/signup">signup</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div id="FootText">
+                <h1 style="color: transparent;">WolfyIsABum123</h1>
+            </div>
+            <div id="FootImg">
+                <img src="https://media1.tenor.com/m/qw2jk36saJQAAAAd/folk-naoya.gif">
+            </div>
+        </footer>
+    </body>
+</html>

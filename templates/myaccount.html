@@ -1,0 +1,104 @@
+{% extends "truetemplate.html" %}
+{% block body %}
+
+<h2>My Account</h2>
+
+<div class="BodyDiv">
+    {% if user %}
+    <h3>Account Information</h3>
+    <div class="FlexBox">
+        <div class="Flex2 FlexRight">
+            <div class="FlexCon1">
+                <p>
+                    <a>Username:</a><br>
+                    {{ user.username }}
+                </p>
+                <br>
+                <br>
+                <p>
+                    <a>First Name:</a><br>
+                    {{ user.first_name }}
+                </p>
+                <br>
+                <br>
+                <p>
+                    <a>Last Name:</a><br>
+                    {{ user.last_name }}
+                </p>
+            </div>
+        </div>
+        <div class="Flex2 FlexLeft">
+            <div class="FlexCon1">
+                <p>
+                    <a>SSN:</a><br>
+                    {{ user.ssn }}
+                </p>
+                <br>
+                <br>
+                <p>
+                    <a>Address:</a><br>
+                    {{ user.address }}
+                </p>
+                <br>
+                <br>
+                <p>
+                    <a>Phone:</a><br>
+                    {{ user.phone }}
+                </p>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="BallanceCon">
+        {% if bank %}
+        <p>
+            <a>Bank Account Number:</a><br>
+            {{ bank.account_number }}
+        </p>
+        <p>
+            <a>Balance:</a><br>
+            ${{ bank.balance }}
+        </p>
+        {% else %}
+        <p>
+            <a>Bank Account Number:</a><br>
+            Not assigned yet
+        </p>
+        <p>
+            <a>Balance:</a><br>
+            $0.00
+        </p>
+        {% endif %}
+    </div>
+
+    <hr>
+
+        <h3>Transaction History</h3>
+
+        {% if transactions and transactions|length > 0 %}
+            <table class = "atable" border="1" cellpadding="6">
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                </tr>
+
+                {% for t in transactions %}
+                <tr>
+                    <td>{{ t.date }}</td>
+                    <td class="{{ t.type }}">{{ t.type }}</td>
+                    <td class="Money">${{ t.amount }}</td>
+                    <td>{{ t.description }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p style="text-align: center;">No transactions found.</p>
+        {% endif %}
+    {% else %}
+        <p style="text-align: center;">You are not logged in.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

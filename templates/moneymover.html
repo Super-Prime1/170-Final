@@ -1,0 +1,87 @@
+{% extends "truetemplate.html" %}
+{% block body %}
+
+<h2>Money Mover</h2>
+
+<div class="BodyDiv">
+    {% if user %}
+
+    <h3>Account Information</h3>
+    <div class="BallanceCon">
+        {% if bank %}
+        <p>
+            <a>Bank Account Number:</a><br>
+            {{ bank.account_number }}
+        </p>
+        <p>
+            <a>Balance:</a><br>
+            ${{ bank.balance }}
+        </p>
+        {% else %}
+        <p>
+            <a>Bank Account Number:</a><br>
+            Not assigned yet
+        </p>
+        <p>
+            <a>Balance:</a><br>
+            $0.00
+        </p>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    <h3>Deposit Money</h3>
+
+    <div class="BasicCon">
+        <form action="/deposit" method="POST">
+
+            <label>Card Number:</label><br>
+            <input type="text" name="card_number" maxlength="16" required><br><br>
+
+            <label>Expiration Date:</label><br>
+            <input type="month" name="exp_date" required><br><br>
+
+            <label>CCV:</label><br>
+            <input type="text" name="ccv" maxlength="4" required><br><br>
+
+            <label>Amount:</label><br>
+            <input type="number" name="amount" step="0.01" required><br><br>
+
+            <button type="submit">Deposit</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <h3>Withdraw Money</h3>
+    <div class="BasicCon">
+        <form class="FormMiddle" action="/withdraw" method="POST">
+            <label>Amount:</label><br>
+            <input type="number" name="amount" step="0.01" required><br><Br>
+            <button type="submit">Withdraw</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <h3>Send Money</h3>
+
+    <div class="BasicCon">
+        <form class="FormMiddle" action="/transfer" method="POST">
+            <label>Recipient Account Number:</label><br>
+            <input type="text" name="recipient" required><br><br>
+
+            <label>Amount:</label><br>
+            <input type="number" name="amount" step="0.01" required><br><br>
+
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    {% else %}
+    <p>You are not logged in.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
